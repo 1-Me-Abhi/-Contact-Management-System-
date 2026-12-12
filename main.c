@@ -2,40 +2,95 @@
 #include <stdio.h>
 #include <string.h>
 
+#define MAX_CONTACTS 5
+
 struct contact {
     char name[50];
     char phone[20];
     char email[100];
 };
 
-int main() {
-    struct contact person[5];
-    int i, n = 5;
-    
-    for (i = 0; i < n; i++) {
-        printf("\nEnter details for contact %d\n", i + 1);
+void choiceDisplay(void) {
+    printf("\n--- CONTACT MANAGER ---\n");
+    printf("1. Add Contact\n");
+    printf("2. View Contacts\n");
+    printf("3. Exit\n");
+    printf("Enter your choice: ");
+}
 
-        printf("Enter name: ");
-        fgets(person[i].name, sizeof(person[i].name), stdin);
-        person[i].name[strcspn(person[i].name, "\n")] = '\0';
+void addContact(struct contact person[], int *count) {
 
-        printf("Enter phone: ");
-        fgets(person[i].phone, sizeof(person[i].phone), stdin);
-        person[i].phone[strcspn(person[i].phone, "\n")] = '\0';
-
-        printf("Enter email: ");
-        fgets(person[i].email, sizeof(person[i].email), stdin);
-        person[i].email[strcspn(person[i].email, "\n")] = '\0';
+    if (*count >= MAX_CONTACTS) {
+        printf("Contact list is full!\n");
+        return;
     }
 
-   
-    printf("\n========== SAVED CONTACTS ==========\n");
+    int i = *count;
 
-    for (i = 0; i < n; i++) {
+    printf("\nEnter name: ");
+    fgets(person[i].name, sizeof(person[i].name), stdin);
+    person[i].name[strcspn(person[i].name, "\n")] = '\0';
+
+    printf("Enter phone: ");
+    fgets(person[i].phone, sizeof(person[i].phone), stdin);
+    person[i].phone[strcspn(person[i].phone, "\n")] = '\0';
+
+    printf("Enter email: ");
+    fgets(person[i].email, sizeof(person[i].email), stdin);
+    person[i].email[strcspn(person[i].email, "\n")] = '\0';
+
+    (*count)++;
+
+    printf("\nContact added successfully!\n");
+}
+
+void viewContacts(struct contact person[], int count) {
+
+    if (count == 0) {
+        printf("\nNo contacts available!\n");
+        return;
+    }
+
+    printf("\n--- SAVED CONTACTS ---\n");
+
+    for (int i = 0; i < count; i++) {
         printf("\nContact %d\n", i + 1);
         printf("Name  : %s\n", person[i].name);
         printf("Phone : %s\n", person[i].phone);
         printf("Email : %s\n", person[i].email);
+    }
+}
+
+int main(void) {
+
+    struct contact person[MAX_CONTACTS];
+    int count = 0;
+    int choice;
+
+    while (1) {
+
+        choiceDisplay();
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input!\n");
+            break;
+        }
+
+        getchar();
+
+        if (choice == 1) {
+            addContact(person, &count);
+        }
+        else if (choice == 2) {
+            viewContacts(person, count);
+        }
+        else if (choice == 3) {
+            printf("Exiting Contact Manager...\n");
+            break;
+        }
+        else {
+            printf("Invalid choice!\n");
+        }
     }
 
     return 0;
