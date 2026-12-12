@@ -16,6 +16,10 @@ int main(){
     fgets(person.email,sizeof(person.email),stdin);
 
     printf("\n ---Contact Details---\n");
-    
+
+    printf("Name: %s",person.name);
+    printf("Phone: %s",person.phone);
+    printf("Email: %s",person.email);
+
     return 0;
 }
