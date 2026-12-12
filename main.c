@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>git
 
 struct contact{
     char name[20];
@@ -6,20 +7,27 @@ struct contact{
     char email[100];
 };
 int main(){
-    struct contact person;
-
-    printf("Enter your name:");
-    fgets(person.name,sizeof(person.name),stdin);
+    struct contact person[5];
+    int i,n=5;
+    for(i=0;i<5;i++ ){
+        printf("Enter your name:");
+    fgets(person[i].name,sizeof(person[i].name),stdin);
     printf("Enter your phone no :");
-    fgets(person.phone,sizeof(person.phone),stdin);
+    fgets(person[i].phone,sizeof(person[i].phone),stdin);
     printf("Enter your Enamil: ");
-    fgets(person.email,sizeof(person.email),stdin);
+    fgets(person[i].email,sizeof(person[i].email),stdin);
+    }
 
-    printf("\n ---Contact Details---\n");
+   
 
-    printf("Name: %s",person.name);
-    printf("Phone: %s",person.phone);
-    printf("Email: %s",person.email);
+    printf("\nSaved Contacts:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d. %s | %s | %s\n",
+               i + 1,
+               person[i].name,
+               person[i].phone,
+               person[i].email);
+    }
 
     return 0;
 }
