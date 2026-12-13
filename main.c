@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_CONTACTS 5
+#define MAX_CONTACTS 100
 
 struct contact {
     char name[50];
@@ -14,7 +14,8 @@ void choiceDisplay(void) {
     printf("\n--- CONTACT MANAGER ---\n");
     printf("1. Add Contact\n");
     printf("2. View Contacts\n");
-    printf("3. Exit\n");
+    printf("3. Search Contact\n");
+    printf("4. Exit\n");
     printf("Enter your choice: ");
 }
 
@@ -61,9 +62,37 @@ void viewContacts(struct contact person[], int count) {
     }
 }
 
+void searchContact(struct contact person[], int count) {
+    if (count == 0) {
+        printf("\nNo contacts available to search!\n");
+        return;
+    }
+
+    char name[50];
+    int found = 0;
+
+    printf("\nEnter name to search: ");
+    fgets(name, sizeof(name), stdin);
+    name[strcspn(name, "\n")] = '\0';
+
+    for (int i = 0; i < count; i++) {
+        if (strcmp(person[i].name, name) == 0) {
+            printf("\nContact %d\n", i + 1);
+            printf("Name  : %s\n", person[i].name);
+            printf("Phone : %s\n", person[i].phone);
+            printf("Email : %s\n", person[i].email);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo contact found with name \"%s\".\n", name);
+    }
+}
+
 int main(void) {
 
-    struct contact person[MAX_CONTACTS];
+     struct contact person[MAX_CONTACTS];
     int count = 0;
     int choice;
 
@@ -85,6 +114,9 @@ int main(void) {
             viewContacts(person, count);
         }
         else if (choice == 3) {
+            searchContact(person, count);
+        }
+        else if (choice == 4) {
             printf("Exiting Contact Manager...\n");
             break;
         }
